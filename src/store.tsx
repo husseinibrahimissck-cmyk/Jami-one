@@ -132,14 +132,28 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const isBlocked = (userId: string) => state.blockedUserIds.includes(userId);
 
-  // Feed with blocked users filtered out, private accounts hidden from non-followers,
-  // and kid accounts never shown adult-flagged public content (kid-safe defaults).
   const visiblePosts = () => {
     const me = currentUser;
     return state.posts.filter((p) => {
-      if (p.audience === 'private' && p.userId !== me.id) return false;
-      if (p.audience === 'family' && p.userId !== me.id && !state.following.includes(p.userId)) return false;
-      return true;
+      const author = state.users.find((u) => u.id === p.userId);
+      if (!author) return false;
+      if (p.userId !== me.id && (state.blockedUserIds.includes(p.userId) || state.mutedUserIds.includes(p.userId))) return false;
+
+      const isSelf = p.userId === me.id;
+      const followsAuthor = state.following.includes(p.userId);
+      if (isSelf) return true;
+      if (me.isKid && author.privacy?.hideFromKids) return false;
+      if (author.privacy?.privateAccount && !followsAuthor) return false;
+
+      switch (p.audience) {
+        case 'public':
+          return true;
+        case 'followers':
+        case 'family':
+          return followsAuthor;
+        case 'private':
+          return false;
+      }
     });
   };
 

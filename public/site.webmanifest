@@ -1,0 +1,17 @@
+{
+  "name": "JAMII ONE",
+  "short_name": "JAMII ONE",
+  "description": "One family across the world.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8F5FF",
+  "theme_color": "#5424A8",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

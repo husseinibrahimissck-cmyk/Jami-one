@@ -1,15 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
   <defs>
-    <linearGradient id="b" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#6B34D6"/>
-      <stop offset="1" stop-color="#5424A8"/>
+    <linearGradient id="background" x1="48" y1="32" x2="464" y2="480" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7B4CE2"/>
+      <stop offset="1" stop-color="#3C1B79"/>
+    </linearGradient>
+    <linearGradient id="warm" x1="142" y1="152" x2="372" y2="373" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE7C7"/>
+      <stop offset="1" stop-color="#FF9B46"/>
     </linearGradient>
   </defs>
-  <rect x="1" y="1" width="46" height="46" rx="13" fill="url(#b)"/>
-  <rect x="1" y="1" width="46" height="46" rx="13" stroke="#FF8A24" stroke-opacity="0.9" stroke-width="2"/>
-  <circle cx="24" cy="16.5" r="5" stroke="#FFD9B8" stroke-width="2.4"/>
-  <circle cx="17" cy="29" r="5" stroke="#FFD9B8" stroke-width="2.4"/>
-  <circle cx="31" cy="29" r="5" stroke="#FF8A24" stroke-width="2.4"/>
-  <path d="M21.5 20.5 19 25M26.5 20.5 29 25M22 29h4" stroke="#FFD9B8" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M24 31.5c1.6 3.2 4.4 4.6 7.5 4.2" stroke="#FF8A24" stroke-width="2.4" stroke-linecap="round"/>
+  <rect x="16" y="16" width="480" height="480" rx="150" fill="url(#background)"/>
+  <rect x="23" y="23" width="466" height="466" rx="143" stroke="#FFFFFF" stroke-opacity=".14" stroke-width="14"/>
+  <path d="M119 332c10-64 57-105 116-105s106 41 116 105" stroke="url(#warm)" stroke-width="27" stroke-linecap="round"/>
+  <path d="M153 353c9-35 33-58 63-65M359 353c-9-35-33-58-63-65" stroke="#FFF4E8" stroke-opacity=".92" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="235" cy="162" r="41" fill="#FFF4E8"/>
+  <circle cx="123" cy="231" r="29" fill="#FFAD61"/>
+  <circle cx="347" cy="231" r="29" fill="#FFAD61"/>
+  <path d="M235 205v23M146 247l30 19M324 266l30-19" stroke="#FFF4E8" stroke-width="19" stroke-linecap="round"/>
+  <path d="M256 390c-42-25-67-49-67-76 0-23 18-40 40-40 13 0 23 6 30 17 7-11 17-17 30-17 22 0 40 17 40 40 0 27-25 51-73 76Z" fill="#FFAD61"/>
 </svg>
